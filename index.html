@@ -1,154 +1,639 @@
 <!DOCTYPE html>
-<html lang="ar">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>صفحة تجربة مدمجة</title>
+  <title>بوابة كلية الشمال للتمريض</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-p1Cm9HkCIDyB4srpEfd0bn8YrJFp+0UrT+I+g4xHSSzlBCfvsK+NTYxopU0lN4cZzPHXK6Bg+t5f1N1cKqc/8g==" crossorigin="anonymous" referrerpolicy="no-referrer" />
   <style>
-    body {
-      font-family: Arial, sans-serif;
+    :root {
+      --primary-blue: #102a43;
+      --accent-yellow: #f0c419;
+      --bg-light: #f8f9fa;
+      --text-dark: #333;
+      --card-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    }
+    * {
+      box-sizing: border-box;
+      font-family: 'Cairo', sans-serif;
+    }
+    html, body {
       margin: 0;
       padding: 0;
-      background: #f4f7fb;
-      color: #333;
-      direction: rtl;
+      background: var(--bg-light);
+      color: var(--text-dark);
     }
-    header {
-      background: #2d7ef7;
+    body {
+      min-height: 100vh;
+    }
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+    .navbar {
+      background: var(--primary-blue);
       color: #fff;
-      padding: 20px;
-      text-align: center;
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
     }
-    main {
-      max-width: 900px;
-      margin: 20px auto;
-      padding: 20px;
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #fff;
+    }
+    .logo-img {
+      height: 40px;
+      width: auto;
+      filter: brightness(0) invert(1);
+      transition: filter 0.3s ease;
+    }
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+    }
+    .nav-links a {
+      color: rgba(255,255,255,0.85);
+      font-weight: 600;
+      transition: color 0.2s ease;
+    }
+    .nav-links a:hover {
+      color: var(--accent-yellow);
+    }
+    .nav-btn {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #fff;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-weight: 700;
+      transition: all 0.2s ease;
+    }
+    .nav-btn:hover {
       background: #fff;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-      border-radius: 10px;
+      color: var(--primary-blue);
     }
-    .card {
-      border: 1px solid #e1e7f2;
-      border-radius: 8px;
-      padding: 16px;
-      margin-bottom: 16px;
-      background: #fafbff;
-    }
-    .card h2 {
-      margin-top: 0;
-      color: #1f3c88;
-    }
-    .button {
-      display: inline-block;
-      padding: 10px 16px;
-      background: #2d7ef7;
+    .hero {
+      background: var(--primary-blue);
       color: #fff;
+      padding: 60px 24px 140px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 40px;
+      max-width: 1180px;
+      margin: 0 auto;
+      align-items: center;
+    }
+    .hero h3 {
+      color: var(--accent-yellow);
+      font-weight: 400;
+      margin: 0 0 16px;
+      font-size: 1.05rem;
+      letter-spacing: .08em;
+    }
+    .hero h1 {
+      margin: 0;
+      font-size: 3rem;
+      line-height: 1.05;
+      max-width: 640px;
+    }
+    .hero p {
+      color: rgba(255,255,255,0.82);
+      max-width: 560px;
+      margin: 24px 0 0;
+      font-size: 1rem;
+      line-height: 1.8;
+    }
+    .search-card {
+      background: #fff;
+      color: var(--primary-blue);
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 20px;
+      max-width: 700px;
+      margin-top: 32px;
+      box-shadow: 0 18px 50px rgba(0,0,0,0.12);
+    }
+    .search-card input {
+      flex: 1;
       border: none;
-      border-radius: 6px;
+      outline: none;
+      font-size: 1rem;
+      color: var(--primary-blue);
+      background: transparent;
+    }
+    .search-card button {
+      border: none;
+      background: var(--primary-blue);
+      color: #fff;
+      border-radius: 999px;
+      padding: 14px 24px;
+      font-weight: 700;
       cursor: pointer;
       transition: background 0.2s ease;
-      text-decoration: none;
-      font-size: 14px;
     }
-    .button:hover {
-      background: #1e62d1;
+    .search-card button:hover {
+      background: #0b1f35;
     }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 12px;
+    .filter-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 20px;
     }
-    table th,
-    table td {
-      padding: 10px;
-      border: 1px solid #dde4f0;
-      text-align: right;
+    .filter-chip {
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: 1px solid transparent;
+      font-weight: 600;
     }
-    table th {
-      background: #f0f4ff;
+    .filter-chip.active,
+    .filter-chip:hover {
+      background: rgba(255,255,255,0.25);
+      color: var(--accent-yellow);
+      border-color: rgba(255,255,255,0.35);
     }
-    .output {
-      background: #eef6ff;
-      padding: 12px;
-      border-radius: 8px;
-      margin-top: 16px;
-      white-space: pre-wrap;
-      font-family: Consolas, monospace;
+    .floating-cards {
+      position: relative;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: repeat(3,minmax(240px,1fr));
+      gap: 20px;
+      margin-top: -70px;
+      z-index: 10;
+    }
+    .mini-card {
+      background: #fff;
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: var(--card-shadow);
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      transition: transform 0.25s ease, border-top-color 0.25s ease;
+      border-top: 4px solid transparent;
+    }
+    .mini-card:hover {
+      transform: translateY(-6px);
+      border-top-color: var(--accent-yellow);
+    }
+    .icon-circle {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    .icon-blue { background: #3498db; }
+    .icon-green { background: #2ecc71; }
+    .icon-orange { background: #e67e22; }
+    .mini-card h4 {
+      margin: 0 0 8px;
+      color: var(--primary-blue);
+      font-size: 1.05rem;
+    }
+    .mini-card p {
+      margin: 0;
+      color: #666;
+      font-size: .95rem;
+      line-height: 1.6;
+    }
+    .content {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px 60px;
+    }
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      margin-top: 40px;
+    }
+    .date-badge {
+      background: var(--accent-yellow);
+      color: var(--primary-blue);
+      padding: 18px 20px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 120px;
+      justify-content: center;
+    }
+    .date-badge span {
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .title-block h2 {
+      margin: 0;
+      font-size: 2rem;
+      color: var(--primary-blue);
+    }
+    .title-block p {
+      margin: 10px 0 0;
+      color: #666;
+      max-width: 620px;
+      line-height: 1.7;
+    }
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+      gap: 24px;
+      margin-top: 30px;
+    }
+    .service-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: var(--card-shadow);
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-top-color 0.3s ease;
+      border-top: 4px solid transparent;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .service-card:hover {
+      transform: translateY(-6px);
+      border-top-color: var(--accent-yellow);
+      box-shadow: 0 16px 35px rgba(0,0,0,0.12);
+    }
+    .card-head {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+    .icon-box {
+      width: 60px;
+      height: 60px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary-blue);
+      background: rgba(52,152,219,0.12);
+      transition: transform 0.3s ease;
+    }
+    .card-head h3 {
+      margin: 0;
+      font-size: 1.2rem;
+      color: var(--primary-blue);
+    }
+    .card-head p {
+      margin: 0;
+      color: #777;
+      font-size: .95rem;
+    }
+    .card-description {
+      color: #555;
+      line-height: 1.8;
+      margin: 0;
+    }
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: .92rem;
+      background: rgba(240,196,25,0.12);
+      color: var(--primary-blue);
+    }
+    .service-footer {
+      margin-top: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .read-more {
+      color: var(--accent-yellow);
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.2s ease;
+    }
+    .read-more:hover {
+      transform: translateX(4px);
+    }
+    .footer {
+      background: var(--primary-blue);
+      color: #fff;
+      padding: 60px 24px 24px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(3,minmax(220px,1fr));
+      gap: 24px;
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+    .footer-grid h4 {
+      margin: 0 0 16px;
+      color: var(--accent-yellow);
+      position: relative;
+      font-size: 1.1rem;
+    }
+    .footer-grid h4::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -8px;
+      width: 50px;
+      height: 4px;
+      background: var(--accent-yellow);
+      border-radius: 999px;
+    }
+    .footer-grid a {
+      display: block;
+      color: rgba(255,255,255,0.8);
+      margin-bottom: 10px;
+      transition: color 0.2s ease;
+    }
+    .footer-grid a:hover {
+      color: #fff;
+    }
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+      color: rgba(255,255,255,0.85);
+    }
+    .contact-item i {
+      color: var(--accent-yellow);
+      min-width: 18px;
+      text-align: center;
+    }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.15);
+      margin-top: 28px;
+      padding-top: 18px;
+      text-align: center;
+      color: rgba(255,255,255,0.7);
+      font-size: .95rem;
+    }
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; text-align: center; }
+      .hero p { margin-left: auto; margin-right: auto; }
+      .search-card { flex-direction: column; align-items: stretch; }
+      .search-card button { width: 100%; }
+      .nav-links { display: none; }
+      .navbar { justify-content: center; }
+      .floating-cards { grid-template-columns: 1fr; }
+      .section-header { flex-direction: column; align-items: flex-start; text-align: left; }
+      .title-block { text-align: left; }
+    }
+    @media (max-width: 640px) {
+      .hero { padding: 50px 16px 120px; }
+      .hero h1 { font-size: 2.3rem; }
+      .date-badge { justify-content: center; }
+      .footer-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-  <header>
-    <h1>صفحة تجربة مدمجة</h1>
-    <p>مثال بسيط لصفحة HTML مع CSS و JavaScript داخلية</p>
+  <header class="navbar">
+    <div class="logo">
+      <img src="https://nre-nec.github.io/pictures/logo-p.png" alt="كلية الشمال للتمريض" class="logo-img">
+      إدارة التطوير والجودة
+    </div>
+    <nav class="nav-links">
+      <a href="#services">الخدمات</a>
+      <a href="#projects">المشاريع</a>
+      <a href="#contact">تواصل معنا</a>
+    </nav>
+    <a href="#services" class="nav-btn">لوحة التحكم</a>
   </header>
-  <main>
-    <section class="card">
-      <h2>بيانات بسيطة</h2>
-      <p>هنا جدول يعرض بيانات نموذجية لعناصر تجربة.</p>
-      <table>
-        <thead>
-          <tr>
-            <th>الرقم</th>
-            <th>الاسم</th>
-            <th>الوصف</th>
-            <th>الحالة</th>
-          </tr>
-        </thead>
-        <tbody id="data-table-body">
-          <!-- البيانات ستملىء عبر JavaScript -->
-        </tbody>
-      </table>
-    </section>
 
-    <section class="card">
-      <h2>أداء إجراء</h2>
-      <p>انقر على الزر لتحديث البيانات ورؤية النتيجة في الحقل أدناه.</p>
-      <button class="button" id="refresh-button">تحديث البيانات</button>
-      <div class="output" id="output-box">اضغط الزر لعرض نتيجة الحدث هنا.</div>
-    </section>
+  <section class="hero">
+    <div class="hero-grid">
+      <div>
+        <h3>بوابة كلية الشمال للتمريض</h3>
+        <h1>إدارة المشاريع والخدمات الرقمية بطريقة احترافية وسهلة</h1>
+        <p>صفحة واجهة رئيسية تعرض نظرة عامة على حالة المشاريع والخدمات ومحتوى البوابة، مع واجهة تصميم NRE عربية واضحة.</p>
+        <div class="search-card">
+          <input id="searchInput" type="search" placeholder="ابحث عن مشروع أو خدمة..." aria-label="بحث">
+          <button id="searchButton">بحث</button>
+        </div>
+        <div class="filter-chips" id="filterChips">
+          <div class="filter-chip active" data-filter="all">الكل</div>
+          <div class="filter-chip" data-filter="متاح">متاح</div>
+          <div class="filter-chip" data-filter="قيد التنفيذ">قيد التنفيذ</div>
+          <div class="filter-chip" data-filter="مغلق">مغلق</div>
+        </div>
+      </div>
+      <div>
+        <img src="https://nre-nec.github.io/pictures/logo.png" alt="رمز توضيحي" style="width:100%;max-width:360px;border-radius:24px;box-shadow:0 24px 60px rgba(0,0,0,0.15);">
+      </div>
+    </div>
+  </section>
+
+  <section class="floating-cards">
+    <article class="mini-card">
+      <div class="icon-circle icon-green"><i class="fas fa-check"></i></div>
+      <div>
+        <h4>مشاريع مكتملة</h4>
+        <p>عرض نسبة التقدم في المهام التي انتهت بنجاح.</p>
+      </div>
+    </article>
+    <article class="mini-card">
+      <div class="icon-circle icon-orange"><i class="fas fa-spinner"></i></div>
+      <div>
+        <h4>قيد التنفيذ</h4>
+        <p>المشاريع التي تعمل عليها الآن ضمن فرق التطوير.</p>
+      </div>
+    </article>
+    <article class="mini-card">
+      <div class="icon-circle icon-blue"><i class="fas fa-users"></i></div>
+      <div>
+        <h4>فريق العمل</h4>
+        <p>الفرق والمهام المناطة بكل مجموعة داخل البوابة.</p>
+      </div>
+    </article>
+  </section>
+
+  <main class="content">
+    <div class="section-header">
+      <div class="date-badge">
+        <span>19</span>يونيو
+      </div>
+      <div class="title-block">
+        <h2 id="projects">نظرة عامة على المشاريع</h2>
+        <p>قائمة مشاريع عينة وحالة كل واحد منها، مع بحث وتصفية حية لتجربة أكثر واقعية واحترافية.</p>
+      </div>
+    </div>
+
+    <div class="service-grid" id="serviceGrid">
+      <article class="service-card">
+        <div class="card-head">
+          <div class="icon-box"><i class="fas fa-laptop-code"></i></div>
+          <div>
+            <h3>تطوير موقع تجريبي</h3>
+            <p>موقع واجهة أمامية بسيط لعرض الخدمات والمحتوى.</p>
+          </div>
+        </div>
+        <div class="card-description">مشروع تجريبي لتوضيح أسلوب العرض في البوابة مع حالة المشروع الحالية.</div>
+        <div class="service-footer">
+          <span class="status-chip">متاح</span>
+          <a href="#" class="read-more">عرض التفاصيل <i class="fas fa-arrow-left"></i></a>
+        </div>
+      </article>
+      <article class="service-card">
+        <div class="card-head">
+          <div class="icon-box"><i class="fas fa-cogs"></i></div>
+          <div>
+            <h3>نظام إدارة المحتوى</h3>
+            <p>منصة داخلية لتحرير المحتوى الأكاديمي والإعلاني.</p>
+          </div>
+        </div>
+        <div class="card-description">خدمة قيد التنفيذ لتحسين سير العمل والعروض الرقمية في البوابة.</div>
+        <div class="service-footer">
+          <span class="status-chip">قيد التنفيذ</span>
+          <span style="color:#aaa; cursor:default;">قيد التطوير <i class="fas fa-tools"></i></span>
+        </div>
+      </article>
+      <article class="service-card">
+        <div class="card-head">
+          <div class="icon-box"><i class="fas fa-shield-alt"></i></div>
+          <div>
+            <h3>تحديث الأمان</h3>
+            <p>تحسين الأمان وحماية البيانات للبوابة والمستخدمين.</p>
+          </div>
+        </div>
+        <div class="card-description">مشروع متكامل لتحسين سياسات الدخول وتشفير البيانات الحساسة.</div>
+        <div class="service-footer">
+          <span class="status-chip">مغلق</span>
+          <a href="#" class="read-more">عرض التقرير <i class="fas fa-arrow-left"></i></a>
+        </div>
+      </article>
+    </div>
   </main>
 
+  <footer class="footer" id="contact">
+    <div class="footer-grid">
+      <div>
+        <h4>عن البوابة</h4>
+        <p style="max-width:360px;line-height:1.8;color:rgba(255,255,255,0.8);">واجهة تصميمية تابعة لكلية الشمال للتمريض تتيح تتبع المشاريع والخدمات داخل المؤسسة بشكل واضح ومنظم.</p>
+      </div>
+      <div>
+        <h4>روابط سريعة</h4>
+        <a href="#projects">مشاريع</a>
+        <a href="#services">الخدمات</a>
+        <a href="#contact">تواصل</a>
+      </div>
+      <div>
+        <h4>تواصل معنا</h4>
+        <div class="contact-item"><i class="fas fa-envelope"></i> info@nre-nec.com</div>
+        <div class="contact-item"><i class="fas fa-phone"></i> +963 9 1234 5678</div>
+        <div class="contact-item"><i class="fab fa-whatsapp"></i> WhatsApp</div>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 كلية الشمال للتمريض. جميع الحقوق محفوظة.</div>
+  </footer>
+
   <script>
-    const sampleData = [
-      { id: 1, name: 'منتج تجريبي', description: 'وصف بسيط لمنتج تجريبي', status: 'متاح' },
-      { id: 2, name: 'خدمة اختبار', description: 'خدمة للاختبار والتجربة', status: 'قيد التنفيذ' },
-      { id: 3, name: 'عنصر تجريبي', description: 'عنصر إضافي لعرض الجدول', status: 'مغلق' }
+    const allProjects = [
+      { title: 'تطوير موقع تجريبي', description: 'موقع واجهة أمامية بسيط لعرض الخدمات والمحتوى.', status: 'متاح', icon: 'fa-laptop-code', linkText: 'عرض التفاصيل' },
+      { title: 'نظام إدارة المحتوى', description: 'منصة داخلية لتحرير المحتوى الأكاديمي والإعلاني.', status: 'قيد التنفيذ', icon: 'fa-cogs', linkText: 'قيد التطوير' },
+      { title: 'تحديث الأمان', description: 'تحسين الأمان وحماية البيانات للبوابة والمستخدمين.', status: 'مغلق', icon: 'fa-shield-alt', linkText: 'عرض التقرير' }
     ];
 
-    const tableBody = document.getElementById('data-table-body');
-    const outputBox = document.getElementById('output-box');
-    const refreshButton = document.getElementById('refresh-button');
+    const serviceGrid = document.getElementById('serviceGrid');
+    const filterChips = document.querySelectorAll('.filter-chip');
+    const searchInput = document.getElementById('searchInput');
+    const searchButton = document.getElementById('searchButton');
 
-    function renderTable(data) {
-      tableBody.innerHTML = '';
-      data.forEach(item => {
-        const row = document.createElement('tr');
-        row.innerHTML = `
-          <td>${item.id}</td>
-          <td>${item.name}</td>
-          <td>${item.description}</td>
-          <td>${item.status}</td>
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    function renderProjects(projects) {
+      serviceGrid.innerHTML = projects.map(project => {
+        const inProgress = project.status === 'قيد التنفيذ';
+        return `
+          <article class="service-card">
+            <div class="card-head">
+              <div class="icon-box"><i class="fas ${escapeHtml(project.icon)}"></i></div>
+              <div>
+                <h3>${escapeHtml(project.title)}</h3>
+                <p>${escapeHtml(project.description)}</p>
+              </div>
+            </div>
+            <div class="card-description">${escapeHtml(project.description)}</div>
+            <div class="service-footer">
+              <span class="status-chip">${escapeHtml(project.status)}</span>
+              ${inProgress ? '<span style="color:#aaa; cursor:default;">قيد التطوير <i class="fas fa-tools"></i></span>' : `<a href="#" class="read-more">${escapeHtml(project.linkText)} <i class="fas fa-arrow-left"></i></a>`}
+            </div>
+          </article>
         `;
-        tableBody.appendChild(row);
+      }).join('');
+    }
+
+    function filterProjects(filter = 'all', term = '') {
+      const normalizedTerm = term.trim();
+      const results = allProjects.filter(project => {
+        const matchesFilter = filter === 'all' || project.status === filter;
+        const matchesTerm = normalizedTerm === '' || project.title.includes(normalizedTerm) || project.description.includes(normalizedTerm);
+        return matchesFilter && matchesTerm;
       });
+      renderProjects(results);
     }
 
-    function updateOutput(message) {
-      const time = new Date().toLocaleTimeString('ar-EG');
-      outputBox.textContent = `(${time}) ${message}`;
-    }
-
-    refreshButton.addEventListener('click', () => {
-      const updatedData = sampleData.map(item => ({
-        ...item,
-        status: item.status === 'متاح' ? 'قيد المراجعة' : item.status === 'قيد التنفيذ' ? 'منتهي' : 'متاح'
-      }));
-      renderTable(updatedData);
-      updateOutput('تم تحديث البيانات بنجاح.');
+    filterChips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        filterChips.forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        filterProjects(chip.dataset.filter, searchInput.value);
+      });
     });
 
-    renderTable(sampleData);
+    searchButton.addEventListener('click', () => {
+      const activeFilter = document.querySelector('.filter-chip.active').dataset.filter;
+      filterProjects(activeFilter, searchInput.value);
+    });
+
+    searchInput.addEventListener('keypress', event => {
+      if (event.key === 'Enter') {
+        const activeFilter = document.querySelector('.filter-chip.active').dataset.filter;
+        filterProjects(activeFilter, searchInput.value);
+      }
+    });
+
+    renderProjects(allProjects);
   </script>
 </body>
 </html>
